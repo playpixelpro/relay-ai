@@ -6,7 +6,7 @@ import {
   isLikelyPlaceholderKey,
   normalizeGoogleDisplayName,
   normalizeGoogleModelId
-} from "./chunk-ZQ7B2MPH.js";
+} from "./chunk-WH3FAJ5D.js";
 import {
   formatUpstreamError,
   upstreamHttpStatus
@@ -33,7 +33,7 @@ import {
   poolFreeStatus,
   resolveModelReasoningMetadata,
   shouldHideModel
-} from "./chunk-DZ6Q76TV.js";
+} from "./chunk-MQWAYHZB.js";
 import {
   BACKENDS,
   CLINE_PASS_LEGACY_DEFAULT_CONTEXT_WINDOW,
@@ -50,7 +50,7 @@ import {
   resolveProviderCredential,
   resolveProviderOAuthAccountId,
   resolveProviderOAuthProviderData
-} from "./chunk-IMHDWNRN.js";
+} from "./chunk-3GD5LFH6.js";
 import {
   getTemplateById,
   init_provider_templates
@@ -991,6 +991,19 @@ function providerRefreshToken(providerId, authType, authRef) {
 import { createHash, randomUUID as randomUUID2 } from "crypto";
 import { mkdir, open, readFile, rename, unlink, writeFile } from "fs/promises";
 import { join as join3 } from "path";
+
+// src/pool/process-alive.ts
+function processAlive(pid) {
+  if (!Number.isSafeInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error.code === "EPERM";
+  }
+}
+
+// src/pool/health.ts
 var PoolHealthLockTimeoutError = class extends Error {
   ownerPid;
   ownerSince;
@@ -1047,15 +1060,6 @@ var MISSING_NOTE = "missing";
 var MAX_NOTE_CHARS = 120;
 function emptyStore() {
   return { version: 1, entries: {} };
-}
-function processAlive(pid) {
-  if (!Number.isSafeInteger(pid) || pid <= 0) return false;
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error.code === "EPERM";
-  }
 }
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -2616,6 +2620,7 @@ export {
   resolveProvidersForDisplay,
   localProvidersToServerModels,
   providerRefreshToken,
+  processAlive,
   poolAccountScope,
   poolEndpointScope,
   PoolHealthStore,
@@ -2641,4 +2646,4 @@ export {
   poolDiagnostic,
   verifyConfiguredPoolMember
 };
-//# sourceMappingURL=chunk-NVK6NWDM.js.map
+//# sourceMappingURL=chunk-M43Q6BN7.js.map

@@ -13,7 +13,7 @@ import {
   resolveRefreshCredential,
   skipWithCachedModels,
   syntheticTemplate
-} from "./chunk-ZQ7B2MPH.js";
+} from "./chunk-WH3FAJ5D.js";
 import {
   validateCustomEndpointUrl
 } from "./chunk-2FGSEXYO.js";
@@ -55,7 +55,7 @@ import {
   vertexAnthropicCachedModels,
   wireApiKey,
   writeSecureLogLine
-} from "./chunk-DZ6Q76TV.js";
+} from "./chunk-MQWAYHZB.js";
 import {
   ANTIGRAVITY_BASE_URLS,
   ANTIGRAVITY_USER_AGENT,
@@ -77,7 +77,7 @@ import {
   resolveProviderOAuthProviderData,
   saveProviderCredential,
   saveToCredentialStore
-} from "./chunk-IMHDWNRN.js";
+} from "./chunk-3GD5LFH6.js";
 import {
   getTemplateById,
   init_provider_templates
@@ -1458,12 +1458,14 @@ function buildCopilotFreeFallback() {
     {
       id: "gpt-4.1",
       supported_endpoints: ["/chat/completions"],
-      billing: { multiplier: 0 }
+      billing: { multiplier: 0 },
+      capabilities: { limits: { max_context_window_tokens: 128e3 } }
     },
     {
       id: "gpt-4o",
       supported_endpoints: ["/chat/completions"],
-      billing: { multiplier: 0 }
+      billing: { multiplier: 0 },
+      capabilities: { limits: { max_context_window_tokens: 128e3 } }
     }
   ], "free");
 }
@@ -2277,4 +2279,4 @@ export {
   toggleProviderEnabled,
   setProviderServerUrl
 };
-//# sourceMappingURL=chunk-HFT5U5KQ.js.map
+//# sourceMappingURL=chunk-QHG4H7LC.js.map

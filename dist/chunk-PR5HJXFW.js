@@ -16,12 +16,12 @@ import {
   recordPoolActivity,
   resolveLocalProviderApiKey,
   retryPoolFailure
-} from "./chunk-NVK6NWDM.js";
+} from "./chunk-M43Q6BN7.js";
 import {
   copilotPlanTier,
   filterCachedCopilotModels,
   stripGoogleModelPrefix
-} from "./chunk-ZQ7B2MPH.js";
+} from "./chunk-WH3FAJ5D.js";
 import {
   normalizeToolSchemaForNpm
 } from "./chunk-CEZPXOMT.js";
@@ -58,11 +58,11 @@ import {
   sseChunk,
   streamActivity,
   thinkingProviderOptions
-} from "./chunk-DZ6Q76TV.js";
+} from "./chunk-MQWAYHZB.js";
 import {
   isProviderKind,
   resolveProviderOAuthProviderData
-} from "./chunk-IMHDWNRN.js";
+} from "./chunk-3GD5LFH6.js";
 
 // src/core/pool-model.ts
 import { randomUUID as randomUUID2 } from "crypto";
@@ -530,6 +530,13 @@ function translateResponsesInput(input, instructions, npm, toolContext = createC
       }
       parts.push(toolPart);
       messages.push({ role: "assistant", content: parts });
+    } else if (item.type === "function_call_output" && !item.call_id) {
+      const { content } = splitToolOutputImages(item.output);
+      const label = item.name ? `${item.namespace ? `${item.namespace}.` : ""}${item.name}` : "app context";
+      if (content.trim()) {
+        messages.push({ role: "user", content: [{ type: "text", text: `[${label}]
+${content}` }] });
+      }
     } else if (item.type === "function_call_output") {
       const { rawId } = splitToolUseId(item.call_id);
       const toolName = toolNames.get(rawId) ?? "unknown";
@@ -2386,7 +2393,8 @@ function catalogEntryFromModel(model, providerName, priority, appCatalog = false
   const context = model.contextWindow ?? DEFAULT_CONTEXT;
   const label = formatCodexModelLabel(model);
   const wireId = model.upstreamModelId ?? model.id;
-  const reasoningFields = codexCatalogReasoningFields(model.npm ?? "", wireId, {
+  const reasoningNpm = model.npm ?? (model.modelFormat === "cloud-code" && wireId.toLowerCase().includes("gemini-") ? "@ai-sdk/google" : "");
+  const reasoningFields = codexCatalogReasoningFields(reasoningNpm, wireId, {
     apiBaseUrl: model.apiBaseUrl,
     supportedParameters: model.supportedParameters,
     reasoning: model.reasoning,
@@ -2831,7 +2839,7 @@ function wrapPoolError(error) {
 }
 var sessions = new PoolSessionRoutes();
 async function memberModel(routeId, context) {
-  const { createRelayModel } = await import("./model-YL43R33P.js");
+  const { createRelayModel } = await import("./model-H6XXXESU.js");
   return createRelayModel(routeId, {
     sessionId: context.sessionId,
     ...context.options?.onDebug ? { onDebug: context.options.onDebug } : {},
@@ -3184,4 +3192,4 @@ export {
   parseRelayRouteId,
   loadCoreRegistry
 };
-//# sourceMappingURL=chunk-S4GRILFC.js.map
+//# sourceMappingURL=chunk-PR5HJXFW.js.map

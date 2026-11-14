@@ -74,13 +74,13 @@ import {
   supportsClaudeTransparentMode,
   upstreamModelId,
   waitForCodexAppQuit
-} from "./chunk-APDTF4ZX.js";
+} from "./chunk-YETFQGYU.js";
 import {
   extractApiKey,
   readBody,
   sendJson,
   warnDisabledPoolMembers
-} from "./chunk-WEQXUYIS.js";
+} from "./chunk-WEKHXPXS.js";
 import {
   printUiUrlLast
 } from "./chunk-CM2G7X5G.js";
@@ -108,7 +108,7 @@ import {
   toggleProviderEnabled,
   updateCustomEndpointProvider,
   zenRegistryStub
-} from "./chunk-HFT5U5KQ.js";
+} from "./chunk-QHG4H7LC.js";
 import {
   CODEX_APP_AUTO_COMPACT_RATIO,
   CODEX_APP_PROVIDER_ID,
@@ -146,7 +146,7 @@ import {
   supportsMultiAgentV2,
   translateResponsesRequest,
   writeResponsesErrorStream
-} from "./chunk-S4GRILFC.js";
+} from "./chunk-PR5HJXFW.js";
 import {
   OPENCODE_SESSION_HEADER,
   PoolHealthStore,
@@ -173,6 +173,7 @@ import {
   poolEndpointScope,
   poolErrorDetail,
   poolRouteMember,
+  processAlive,
   providerRefreshToken,
   providersForCodexSubagents,
   providersForPicker,
@@ -184,19 +185,19 @@ import {
   retryPoolFailure,
   routableModelsForTarget,
   toOAuthRegistryId
-} from "./chunk-NVK6NWDM.js";
+} from "./chunk-M43Q6BN7.js";
 import {
   effectiveProviderBaseUrl,
   isLikelyPlaceholderKey,
   resolveProviderTemplate,
   resolveRefreshCredential,
   syntheticTemplate
-} from "./chunk-ZQ7B2MPH.js";
+} from "./chunk-WH3FAJ5D.js";
 import {
   addManualModel,
   removeManualModel
-} from "./chunk-GRRDURZI.js";
-import "./chunk-X7XSUEAG.js";
+} from "./chunk-MV32JULF.js";
+import "./chunk-JKXHZFT7.js";
 import {
   validateCustomEndpointUrl
 } from "./chunk-2FGSEXYO.js";
@@ -270,7 +271,7 @@ import {
   vertexAnthropicCachedModels,
   vertexModelDisplayName,
   writeSecureLogLine
-} from "./chunk-DZ6Q76TV.js";
+} from "./chunk-MQWAYHZB.js";
 import {
   ANTIGRAVITY_BASE_URLS,
   ANTIGRAVITY_USER_AGENT,
@@ -308,7 +309,7 @@ import {
   saveToCredentialStore,
   supportsAdditionalOAuthAccounts,
   supportsNativeOAuth
-} from "./chunk-IMHDWNRN.js";
+} from "./chunk-3GD5LFH6.js";
 import {
   filterTemplates,
   getTemplateById,
@@ -1209,15 +1210,6 @@ import { dirname, join as join4 } from "path";
 function getClaudePoolSessionLockPath(env = process.env) {
   return join4(getAppHome(env), "claude", "pool-session.json");
 }
-function processAlive(pid) {
-  if (!Number.isSafeInteger(pid) || pid <= 0) return false;
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error.code === "EPERM";
-  }
-}
 function readLock(path3) {
   let raw;
   try {
@@ -1927,9 +1919,11 @@ function buildFavoritesCodexCatalog(starting, resolved) {
 }
 function enrichFavoriteModel(r) {
   const model = r.model;
+  const wireId = (model.upstreamModelId || model.id).toLowerCase();
+  const fallbackNpm = model.modelFormat === "anthropic" ? "@ai-sdk/anthropic" : model.modelFormat === "cloud-code" && wireId.includes("gemini-") ? "@ai-sdk/google" : "@ai-sdk/openai-compatible";
   return {
     ...model,
-    npm: model.npm ?? (model.modelFormat === "anthropic" ? "@ai-sdk/anthropic" : "@ai-sdk/openai-compatible"),
+    npm: model.npm ?? fallbackNpm,
     upstreamModelId: model.upstreamModelId || model.id
   };
 }
@@ -3459,7 +3453,7 @@ async function runModelContextMenu(providerId, model) {
     if (choice === "test") {
       const spinner11 = p8.spinner();
       spinner11.start(`Testing ${current.id}...`);
-      const { testModel } = await import("./test-model-ERSZR7AO.js");
+      const { testModel } = await import("./test-model-F3AID6VK.js");
       const result = await testModel(providerId, current.id);
       spinner11.stop("");
       if (!result.ok) {
@@ -7756,11 +7750,12 @@ Available: ${available}`, isStream);
             ...requestHeaders ? { requestHeaders } : {}
           })
         );
+        const requestedThinkingLevel = typeof body?.generationConfig?.thinkingConfig?.thinkingLevel === "string" ? body.generationConfig.thinkingConfig.thinkingLevel.trim().toLowerCase() : "high";
         params.providerOptions = deepMergeProviderOptions(
           params.providerOptions,
           deepMergeProviderOptions(
             thinkingProviderOptions(route.npm || "@ai-sdk/openai-compatible"),
-            effortProviderOptions(route.npm || "@ai-sdk/openai-compatible", "high", route.realModelId, route)
+            effortProviderOptions(route.npm || "@ai-sdk/openai-compatible", requestedThinkingLevel || "high", route.realModelId, route)
           )
         );
         plog(`Translated SDK params:
@@ -18093,7 +18088,7 @@ Options:
       return 0;
     }
     if (parsed.uiAction === "stop") {
-      const { stopUiServer } = await import("./ui-command-FFVBT2MV.js");
+      const { stopUiServer } = await import("./ui-command-MMZMA5OB.js");
       const result = await stopUiServer();
       if (result.stopped) {
         console.log(`
@@ -18106,11 +18101,11 @@ Options:
 `);
       return 0;
     }
-    const { runUiCommand } = await import("./ui-command-FFVBT2MV.js");
+    const { runUiCommand } = await import("./ui-command-MMZMA5OB.js");
     return runUiCommand({ trace: parsed.trace, serverMode: parsed.uiServerMode, background: parsed.uiBackground });
   }
   if (parsed.command === "pool") {
-    const { poolHelpText, runPoolCommand } = await import("./command-L5GYYUGW.js");
+    const { poolHelpText, runPoolCommand } = await import("./command-SMWMMEPH.js");
     if (parsed.showHelp) {
       printHelp(poolHelpText);
       return 0;

@@ -15,10 +15,10 @@ import {
   splitToolUseId,
   sseChunk,
   thinkingProviderOptions
-} from "./chunk-DZ6Q76TV.js";
+} from "./chunk-MQWAYHZB.js";
 import {
   MAX_MODEL_CATALOG
-} from "./chunk-IMHDWNRN.js";
+} from "./chunk-3GD5LFH6.js";
 
 // src/subagent-route-registry.ts
 import { randomUUID } from "crypto";
@@ -776,4 +776,4 @@ export {
   streamAnthropicResponse,
   generateAnthropicResponse
 };
-//# sourceMappingURL=chunk-X7XSUEAG.js.map
+//# sourceMappingURL=chunk-JKXHZFT7.js.map

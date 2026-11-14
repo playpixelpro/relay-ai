@@ -40,7 +40,7 @@ import { join } from "path";
 // package.json
 var package_default = {
   name: "@jacobbd/relay-ai",
-  version: "1.0.0",
+  version: "0.0.1-beta",
   publishConfig: {
     access: "public"
   },
@@ -73,6 +73,11 @@ var package_default = {
     "dist",
     "README.md"
   ],
+  pkg: {
+    assets: [
+      "artifacts/windows/staging/ui/public/**/*"
+    ]
+  },
   engines: {
     node: ">=22"
   },
@@ -86,6 +91,8 @@ var package_default = {
     "test:live": "vitest run tests/debug-xai.test.ts tests/debug-openai-oauth.test.ts",
     "test:watch": "vitest",
     typecheck: "tsc --noEmit",
+    "build:windows": "node scripts/build-windows.mjs",
+    "build:msi": "node scripts/build-windows.mjs --msi",
     "release:check": "node scripts/release-metadata.mjs",
     "refresh:models-dev": "node scripts/refresh-models-dev-cache.mjs",
     prepublishOnly: "npm run release:check && npm run build"
@@ -128,6 +135,8 @@ var package_default = {
     "@types/node-forge": "^1.3.14",
     "@types/ws": "^8.18.1",
     "@vitest/coverage-v8": "^4.1.10",
+    "@yao-pkg/pkg": "^6.25.0",
+    esbuild: "^0.28.2",
     tsup: "^8.0.0",
     typescript: "^5.5.0",
     "vite-node": "^6.0.0",
@@ -2441,4 +2450,4 @@ export {
   saveToCredentialStore,
   isSecretServiceAvailable
 };
-//# sourceMappingURL=chunk-IMHDWNRN.js.map
+//# sourceMappingURL=chunk-3GD5LFH6.js.map

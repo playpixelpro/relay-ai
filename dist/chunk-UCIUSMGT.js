@@ -10,20 +10,22 @@ import {
   resolveReasoningProviderOptions,
   withReasoningProviderOptions,
   withRequestHeaders
-} from "./chunk-S4GRILFC.js";
+} from "./chunk-PR5HJXFW.js";
 import {
   openCodeGoHeaders,
   providerRefreshToken,
   reconcileCachedModelProtocol
-} from "./chunk-NVK6NWDM.js";
+} from "./chunk-M43Q6BN7.js";
 import {
   normalizeToolSchemaForNpm
 } from "./chunk-CEZPXOMT.js";
 import {
+  applyGoogleThinkingLevelToBody,
   createLanguageModel,
+  extractGoogleThinkingLevelHeader,
   getProviderModels,
   withProviderRequestDefaults
-} from "./chunk-DZ6Q76TV.js";
+} from "./chunk-MQWAYHZB.js";
 import {
   ANTIGRAVITY_API_VERSION,
   ANTIGRAVITY_BASE_URLS,
@@ -33,7 +35,7 @@ import {
   resolveProviderCredential,
   resolveProviderOAuthAccountId,
   resolveProviderOAuthProviderData
-} from "./chunk-IMHDWNRN.js";
+} from "./chunk-3GD5LFH6.js";
 import {
   getTemplateById,
   init_provider_templates
@@ -260,8 +262,10 @@ function createCloudCodeFetch(options, fetchImpl) {
     };
     const url = requestUrl(input);
     const streaming = url.includes("streamGenerateContent");
-    const signal = init?.signal ?? (input instanceof Request ? input.signal : void 0);
-    const geminiBody = await readJsonBody(input, init);
+    const { level: thinkingLevel, init: cleanInit } = extractGoogleThinkingLevelHeader(init, input);
+    const signal = cleanInit?.signal ?? (input instanceof Request ? input.signal : void 0);
+    const geminiBody = await readJsonBody(input, cleanInit);
+    applyGoogleThinkingLevelToBody(geminiBody, thinkingLevel);
     if (options.onDebug) debug(`fingerprint ${JSON.stringify(requestFingerprint(geminiBody))}`);
     const envelope = {
       project: options.projectId,
@@ -592,4 +596,4 @@ export {
   withPortableToolSchemas,
   createRelayModel
 };
-//# sourceMappingURL=chunk-BYDF7X5H.js.map
+//# sourceMappingURL=chunk-UCIUSMGT.js.map
