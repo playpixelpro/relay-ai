@@ -19,9 +19,9 @@ describe('version comparison', () => {
     expect(isNewerVersion('invalid', '1.0.0')).toBe(false);
   });
 
-  it('formats the npm update instruction', () => {
+  it('formats the fork update instruction', () => {
     expect(formatUpdateNotification('0.4.3', '0.4.4')).toBe(
-      '🔔 Update available: 0.4.3 → 0.4.4. Run npm install -g @jacobbd/relay-ai@latest to update.',
+      '🔔 Update available: 0.4.3 → 0.4.4. Run npm install -g github:playpixelpro/relay-ai#dev to update.',
     );
   });
 });
@@ -43,7 +43,7 @@ describe('update checks', () => {
     vi.restoreAllMocks();
   });
 
-  it('fetches npm latest metadata and caches a successful result', async () => {
+  it('fetches fork package metadata and caches a successful result', async () => {
     const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ version: '9.0.0' }), { status: 200 }));
     const now = 1_783_960_000_000;
 

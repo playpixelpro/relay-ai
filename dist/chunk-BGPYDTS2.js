@@ -49,9 +49,9 @@ var package_default = {
   license: "MIT",
   repository: {
     type: "git",
-    url: "git+https://github.com/jacob-bd/relay-ai.git"
+    url: "git+https://github.com/playpixelpro/relay-ai.git"
   },
-  homepage: "https://github.com/jacob-bd/relay-ai#readme",
+  homepage: "https://github.com/playpixelpro/relay-ai#readme",
   keywords: [
     "claude",
     "claude-code",
@@ -2450,4 +2450,4 @@ export {
   saveToCredentialStore,
   isSecretServiceAvailable
 };
-//# sourceMappingURL=chunk-3GD5LFH6.js.map
+//# sourceMappingURL=chunk-BGPYDTS2.js.map

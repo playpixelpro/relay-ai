@@ -77,7 +77,7 @@ To use Claude in Chrome, [restore 1P mode](#restore-claude-desktop-to-anthropics
 
 ## Prerequisites
 
-1. **Relay AI** installed (`npm install -g @jacobbd/relay-ai`).
+1. **Relay AI** installed (`npm install -g github:playpixelpro/relay-ai#dev`).
 2. **OpenCode API key** configured at least once (for `relay-ai server`):
    ```bash
    relay-ai providers add   # if starting fresh

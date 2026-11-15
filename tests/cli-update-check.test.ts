@@ -38,7 +38,7 @@ describe('CLI update notifications', () => {
     await main(['--version']);
 
     expect(log.mock.calls.flat().join('\n')).toContain(
-      `🔔 Update available: ${VERSION} → 9.0.0. Run npm install -g @jacobbd/relay-ai@latest to update.`,
+      `🔔 Update available: ${VERSION} → 9.0.0. Run npm install -g github:playpixelpro/relay-ai#dev to update.`,
     );
   });
 

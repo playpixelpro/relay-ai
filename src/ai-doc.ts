@@ -527,7 +527,7 @@ PROVIDER / MODEL DISCOVERY FOR ALEF CONFIG
   5. relay-ai --ai  (includes live state section at bottom of output)
 
 ALEF CHECKLIST
-  □ relay-ai on PATH (npm install -g @jacobbd/relay-ai; dev: npm link after builds)
+  □ relay-ai on PATH (npm install -g github:playpixelpro/relay-ai#dev; dev: npm link after builds)
   □ Always pass --provider + --model (or provider__model slug) — never rely on wizard
   □ Claude: --output-format stream-json (or json) with -p
   □ Codex: exec --json (not bare codex exec without --json if parsing stdout)

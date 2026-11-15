@@ -16,7 +16,7 @@ The command uses the registry (`~/.relay-ai/providers.json`) and the same provid
 
 ## Prerequisites
 
-1. **relay-ai** installed on your PATH (`npm install -g @jacobbd/relay-ai`, or built locally).
+1. **relay-ai** installed on your PATH (`npm install -g github:playpixelpro/relay-ai#dev`, or built locally).
 2. **At least one provider** in the registry:
    ```bash
    relay-ai providers add

@@ -15,7 +15,7 @@ import { dropTarget, moveItem } from './drag-order.js';
 
 const GENERAL_MAX = 50;
 const CODEX_SUBAGENT_MAX = 1;
-const UPDATE_COMMAND = 'npm install -g @jacobbd/relay-ai@latest';
+const UPDATE_COMMAND = 'npm install -g github:playpixelpro/relay-ai#dev';
 
 const state = {
   freePoolMembers: [],

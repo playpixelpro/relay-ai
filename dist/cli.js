@@ -74,13 +74,13 @@ import {
   supportsClaudeTransparentMode,
   upstreamModelId,
   waitForCodexAppQuit
-} from "./chunk-YETFQGYU.js";
+} from "./chunk-Q46G6QBW.js";
 import {
   extractApiKey,
   readBody,
   sendJson,
   warnDisabledPoolMembers
-} from "./chunk-WEKHXPXS.js";
+} from "./chunk-FTIYM2TK.js";
 import {
   printUiUrlLast
 } from "./chunk-CM2G7X5G.js";
@@ -108,7 +108,7 @@ import {
   toggleProviderEnabled,
   updateCustomEndpointProvider,
   zenRegistryStub
-} from "./chunk-QHG4H7LC.js";
+} from "./chunk-2XN4O52C.js";
 import {
   CODEX_APP_AUTO_COMPACT_RATIO,
   CODEX_APP_PROVIDER_ID,
@@ -146,7 +146,7 @@ import {
   supportsMultiAgentV2,
   translateResponsesRequest,
   writeResponsesErrorStream
-} from "./chunk-PR5HJXFW.js";
+} from "./chunk-DPTPGN5I.js";
 import {
   OPENCODE_SESSION_HEADER,
   PoolHealthStore,
@@ -185,19 +185,19 @@ import {
   retryPoolFailure,
   routableModelsForTarget,
   toOAuthRegistryId
-} from "./chunk-M43Q6BN7.js";
+} from "./chunk-NECV4TZV.js";
 import {
   effectiveProviderBaseUrl,
   isLikelyPlaceholderKey,
   resolveProviderTemplate,
   resolveRefreshCredential,
   syntheticTemplate
-} from "./chunk-WH3FAJ5D.js";
+} from "./chunk-VOAMEU6F.js";
 import {
   addManualModel,
   removeManualModel
-} from "./chunk-MV32JULF.js";
-import "./chunk-JKXHZFT7.js";
+} from "./chunk-G7AOIFOP.js";
+import "./chunk-F3AB6HUK.js";
 import {
   validateCustomEndpointUrl
 } from "./chunk-2FGSEXYO.js";
@@ -271,7 +271,7 @@ import {
   vertexAnthropicCachedModels,
   vertexModelDisplayName,
   writeSecureLogLine
-} from "./chunk-MQWAYHZB.js";
+} from "./chunk-3IWVYIJ3.js";
 import {
   ANTIGRAVITY_BASE_URLS,
   ANTIGRAVITY_USER_AGENT,
@@ -309,7 +309,7 @@ import {
   saveToCredentialStore,
   supportsAdditionalOAuthAccounts,
   supportsNativeOAuth
-} from "./chunk-3GD5LFH6.js";
+} from "./chunk-BGPYDTS2.js";
 import {
   filterTemplates,
   getTemplateById,
@@ -3453,7 +3453,7 @@ async function runModelContextMenu(providerId, model) {
     if (choice === "test") {
       const spinner11 = p8.spinner();
       spinner11.start(`Testing ${current.id}...`);
-      const { testModel } = await import("./test-model-F3AID6VK.js");
+      const { testModel } = await import("./test-model-W2KQKJWK.js");
       const result = await testModel(providerId, current.id);
       spinner11.stop("");
       if (!result.ok) {
@@ -15380,7 +15380,7 @@ PROVIDER / MODEL DISCOVERY FOR ALEF CONFIG
   5. relay-ai --ai  (includes live state section at bottom of output)
 
 ALEF CHECKLIST
-  \u25A1 relay-ai on PATH (npm install -g @jacobbd/relay-ai; dev: npm link after builds)
+  \u25A1 relay-ai on PATH (npm install -g github:playpixelpro/relay-ai#dev; dev: npm link after builds)
   \u25A1 Always pass --provider + --model (or provider__model slug) \u2014 never rely on wizard
   \u25A1 Claude: --output-format stream-json (or json) with -p
   \u25A1 Codex: exec --json (not bare codex exec without --json if parsing stdout)
@@ -18088,7 +18088,7 @@ Options:
       return 0;
     }
     if (parsed.uiAction === "stop") {
-      const { stopUiServer } = await import("./ui-command-MMZMA5OB.js");
+      const { stopUiServer } = await import("./ui-command-5PKESFUZ.js");
       const result = await stopUiServer();
       if (result.stopped) {
         console.log(`
@@ -18101,11 +18101,11 @@ Options:
 `);
       return 0;
     }
-    const { runUiCommand } = await import("./ui-command-MMZMA5OB.js");
+    const { runUiCommand } = await import("./ui-command-5PKESFUZ.js");
     return runUiCommand({ trace: parsed.trace, serverMode: parsed.uiServerMode, background: parsed.uiBackground });
   }
   if (parsed.command === "pool") {
-    const { poolHelpText, runPoolCommand } = await import("./command-SMWMMEPH.js");
+    const { poolHelpText, runPoolCommand } = await import("./command-RJYQLAJQ.js");
     if (parsed.showHelp) {
       printHelp(poolHelpText);
       return 0;

@@ -116,7 +116,7 @@ describe('provider model browser', () => {
     const htmlPath = fileURLToPath(new URL('../src/ui/public/index.html', import.meta.url));
     const html = readFileSync(htmlPath, 'utf8');
 
-    expect(html).toContain('href="https://github.com/jacob-bd/relay-ai"');
+    expect(html).toContain('href="https://github.com/playpixelpro/relay-ai"');
     expect(html).toContain('aria-label="Open the relay-ai GitHub repository"');
   });
 });

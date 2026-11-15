@@ -20,7 +20,7 @@ Core is a **read/compose layer** over relay-ai's existing provider registry, cre
 Core reads the same config relay-ai's CLI uses — it doesn't create it. Before your app can see any models, someone needs to have added at least one provider once:
 
 ```bash
-npm install -g @jacobbd/relay-ai
+npm install -g github:playpixelpro/relay-ai#dev
 relay-ai            # or: relay-ai ui
 ```
 
@@ -407,7 +407,7 @@ Be precise about what has and hasn't been confirmed against live traffic:
 ## Troubleshooting
 
 - **`listRelayModels()` returns an empty array.** No provider has been added yet, or every added provider is disabled. Run `relay-ai` or `relay-ai ui` and add/enable at least one provider.
-- **`UNSUPPORTED_REGISTRY_VERSION`.** Your relay-ai install is older than whatever last wrote the registry (e.g. a newer CLI, or a shared registry file). Run `npm install -g @jacobbd/relay-ai@latest`.
+- **`UNSUPPORTED_REGISTRY_VERSION`.** Your relay-ai install is older than whatever last wrote the registry (e.g. a newer CLI, or a shared registry file). Run `npm install -g github:playpixelpro/relay-ai#dev`.
 - **`CREDENTIAL_UNAVAILABLE`.** The provider is enabled but its stored credential is missing or was removed from the OS keychain. Re-run `relay-ai ui` or `relay-ai providers auth <id>` to re-add it.
 - **`OAUTH_REFRESH_FAILED`.** The refresh token itself was revoked or expired (common after a password change on the provider's side). Re-authenticate that provider from `relay-ai ui`.
 - **`UNSUPPORTED_REASONING_LEVEL`.** Either the level string isn't a `RelayReasoningLevel`, or — much more often — it isn't in *this route's* `capabilities.reasoningLevels`. Gemini routes take `low`/`medium`/`high`; xAI chat takes `low`/`high` and xAI Responses adds `medium`; `xhigh` exists only on a short allowlist of OpenAI models. The error message lists the levels the route does accept. Read `capabilities.reasoningLevels` from `listRelayModels()`, or drop the `reasoning` option to use the provider's default.

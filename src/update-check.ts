@@ -12,9 +12,10 @@ import { getAppHome } from './paths.js';
 
 export const UPDATE_CHECK_TTL_MS = 24 * 60 * 60 * 1000;
 export const UPDATE_CHECK_TIMEOUT_MS = 2_000;
-export const UPDATE_COMMAND = 'npm install -g @jacobbd/relay-ai@latest';
+export const FORK_INSTALL_SPEC = 'github:playpixelpro/relay-ai#dev';
+export const UPDATE_COMMAND = `npm install -g ${FORK_INSTALL_SPEC}`;
 
-const REGISTRY_URL = 'https://registry.npmjs.org/@jacobbd%2Frelay-ai/latest';
+export const FORK_PACKAGE_URL = 'https://raw.githubusercontent.com/playpixelpro/relay-ai/dev/package.json';
 const SEMVER_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
 interface ParsedVersion {
@@ -131,7 +132,7 @@ export async function checkForUpdates(options: UpdateCheckOptions = {}): Promise
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? UPDATE_CHECK_TIMEOUT_MS);
   try {
-    const response = await (options.fetchImpl ?? fetch)(REGISTRY_URL, {
+    const response = await (options.fetchImpl ?? fetch)(FORK_PACKAGE_URL, {
       headers: { Accept: 'application/json', 'User-Agent': `relay-ai/${VERSION}` },
       signal: controller.signal,
     });

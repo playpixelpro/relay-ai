@@ -3,7 +3,7 @@ import {
   extractApiKey,
   readBody,
   sendJson
-} from "./chunk-WEKHXPXS.js";
+} from "./chunk-FTIYM2TK.js";
 import {
   COMMANDCODE_BASE_URL,
   addOpencodeCloudFromApiKey,
@@ -14,7 +14,7 @@ import {
   filterModelsByAvailability,
   refreshProviderModels,
   validateClinePassApiKey
-} from "./chunk-QHG4H7LC.js";
+} from "./chunk-2XN4O52C.js";
 import {
   MAX_POOL_ATTEMPTS,
   POOL_MAX_TOOLS,
@@ -30,7 +30,7 @@ import {
   requestFingerprint,
   sdkPoolRoute,
   translatedEffortClaim
-} from "./chunk-PR5HJXFW.js";
+} from "./chunk-DPTPGN5I.js";
 import {
   PoolHealthStore,
   describePoolFailure,
@@ -51,7 +51,7 @@ import {
   resolveLocalProviderApiKey,
   retryPoolFailure,
   toOAuthRegistryId
-} from "./chunk-M43Q6BN7.js";
+} from "./chunk-NECV4TZV.js";
 import {
   SubagentRouteRegistry,
   anthropicEffortFromRequest,
@@ -61,7 +61,7 @@ import {
   streamAnthropicResponse,
   translateRequest,
   writeAnthropicStream
-} from "./chunk-JKXHZFT7.js";
+} from "./chunk-F3AB6HUK.js";
 import {
   anthropicErrorType,
   formatUpstreamError,
@@ -124,7 +124,7 @@ import {
   vertexAnthropicCachedModels,
   vertexAnthropicSetupError,
   writeSecureLogLine
-} from "./chunk-MQWAYHZB.js";
+} from "./chunk-3IWVYIJ3.js";
 import {
   ANTIGRAVITY_BASE_URLS,
   ANTIGRAVITY_USER_AGENT,
@@ -167,7 +167,7 @@ import {
   supportsAdditionalOAuthAccounts,
   supportsNativeOAuth,
   tokensToStoredCredential
-} from "./chunk-3GD5LFH6.js";
+} from "./chunk-BGPYDTS2.js";
 import {
   getTemplateById,
   init_provider_templates,
@@ -4392,8 +4392,8 @@ async function serveOpenAiPool(req, res, options, body, plog) {
   plog(() => `openai-chat-completions pool stream=${body.stream === true}`);
   try {
     const [{ createRelayModel }, { RELAY_POOL_ROUTE_ID }] = await Promise.all([
-      import("./model-H6XXXESU.js"),
-      import("./pool-model-7W7WPNNA.js")
+      import("./model-B7LD3VO6.js"),
+      import("./pool-model-7W5GNER5.js")
     ]);
     const languageModel = await createRelayModel(RELAY_POOL_ROUTE_ID, { sessionId, onDebug: plog });
     const params = translateOpenAiRequest(body);
@@ -5288,8 +5288,9 @@ import {
 import { join } from "path";
 var UPDATE_CHECK_TTL_MS = 24 * 60 * 60 * 1e3;
 var UPDATE_CHECK_TIMEOUT_MS = 2e3;
-var UPDATE_COMMAND = "npm install -g @jacobbd/relay-ai@latest";
-var REGISTRY_URL = "https://registry.npmjs.org/@jacobbd%2Frelay-ai/latest";
+var FORK_INSTALL_SPEC = "github:playpixelpro/relay-ai#dev";
+var UPDATE_COMMAND = `npm install -g ${FORK_INSTALL_SPEC}`;
+var FORK_PACKAGE_URL = "https://raw.githubusercontent.com/playpixelpro/relay-ai/dev/package.json";
 var SEMVER_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 function parseVersion(version) {
   const match = SEMVER_PATTERN.exec(version);
@@ -5379,7 +5380,7 @@ async function checkForUpdates(options = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? UPDATE_CHECK_TIMEOUT_MS);
   try {
-    const response = await (options.fetchImpl ?? fetch)(REGISTRY_URL, {
+    const response = await (options.fetchImpl ?? fetch)(FORK_PACKAGE_URL, {
       headers: { Accept: "application/json", "User-Agent": `relay-ai/${VERSION}` },
       signal: controller.signal
     });
@@ -7489,4 +7490,4 @@ export {
   supportsClaudeTransparentMode,
   buildHttpProxyRoutes
 };
-//# sourceMappingURL=chunk-YETFQGYU.js.map
+//# sourceMappingURL=chunk-Q46G6QBW.js.map

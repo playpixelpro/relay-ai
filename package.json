@@ -9,9 +9,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jacob-bd/relay-ai.git"
+    "url": "git+https://github.com/playpixelpro/relay-ai.git"
   },
-  "homepage": "https://github.com/jacob-bd/relay-ai#readme",
+  "homepage": "https://github.com/playpixelpro/relay-ai#readme",
   "keywords": [
     "claude",
     "claude-code",

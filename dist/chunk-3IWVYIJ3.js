@@ -17,7 +17,7 @@ import {
   isProviderKind,
   providerKind,
   selectBetaFlags
-} from "./chunk-3GD5LFH6.js";
+} from "./chunk-BGPYDTS2.js";
 import {
   hasApplicationDefaultCredentials,
   loadVertexModelEntries,
@@ -5460,4 +5460,4 @@ export {
   deepMergeProviderOptions,
   thinkingProviderOptions
 };
-//# sourceMappingURL=chunk-MQWAYHZB.js.map
+//# sourceMappingURL=chunk-3IWVYIJ3.js.map

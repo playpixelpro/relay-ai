@@ -33,7 +33,7 @@ describe('ai-doc', () => {
 
   it('uses the published scoped npm package name', () => {
     const doc = generateAiDoc();
-    expect(doc).toContain('npm install -g @jacobbd/relay-ai');
+    expect(doc).toContain('npm install -g github:playpixelpro/relay-ai#dev');
     expect(doc).not.toContain('npm install -g relay-ai');
   });
 

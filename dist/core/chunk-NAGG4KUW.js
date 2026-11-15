@@ -481,9 +481,9 @@ var package_default = {
   license: "MIT",
   repository: {
     type: "git",
-    url: "git+https://github.com/jacob-bd/relay-ai.git"
+    url: "git+https://github.com/playpixelpro/relay-ai.git"
   },
-  homepage: "https://github.com/jacob-bd/relay-ai#readme",
+  homepage: "https://github.com/playpixelpro/relay-ai#readme",
   keywords: [
     "claude",
     "claude-code",
@@ -8529,7 +8529,7 @@ function wrapPoolError(error) {
 }
 var sessions = new PoolSessionRoutes();
 async function memberModel(routeId, context) {
-  const { createRelayModel: createRelayModel2 } = await import("./model-NB6ZZERU.js");
+  const { createRelayModel: createRelayModel2 } = await import("./model-KHANARMW.js");
   return createRelayModel2(routeId, {
     sessionId: context.sessionId,
     ...context.options?.onDebug ? { onDebug: context.options.onDebug } : {},
@@ -9130,4 +9130,4 @@ export {
   loadCoreRegistry,
   listRelayModels
 };
-//# sourceMappingURL=chunk-NO6FP2TJ.js.map
+//# sourceMappingURL=chunk-NAGG4KUW.js.map
